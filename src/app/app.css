@@ -1,0 +1,133 @@
+body{
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background:#f2f2f2;
+  margin:0;
+  padding:20px;
+}
+
+/* EVSU COLORS */
+
+:root{
+  --evsu-red:#b5121b;
+  --evsu-dark:#7a0d13;
+}
+
+
+/* LOGIN */
+
+.login-container{
+  width:100%;
+  max-width:340px;
+  margin:40px auto;
+  background:#fff;
+  border-radius:10px;
+  padding:25px;
+  border-top:6px solid var(--evsu-red);
+  box-shadow:0 3px 10px rgba(0,0,0,0.15);
+}
+
+.title{
+  text-align:center;
+  color:var(--evsu-red);
+  margin-bottom:20px;
+}
+
+.form-field,
+.username,
+.password{
+  margin-bottom:12px;
+}
+
+label{
+  display:block;
+  font-size:0.85rem;
+  margin-bottom:4px;
+  font-weight:600;
+}
+
+input{
+  width:100%;
+  padding:8px;
+  border:1px solid #ccc;
+  border-radius:5px;
+}
+
+input:focus{
+  outline:none;
+  border-color:var(--evsu-red);
+}
+
+button{
+  width:100%;
+  padding:9px;
+  margin-top:10px;
+  border:none;
+  border-radius:5px;
+  background:var(--evsu-red);
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+}
+
+button:hover{
+  background:var(--evsu-dark);
+}
+
+.result-in-form{
+  text-align:center;
+  margin-top:10px;
+  font-size:0.85rem;
+}
+
+.toggle-link{
+  text-align:center;
+  font-size:0.85rem;
+  margin-top:10px;
+}
+
+.toggle-link a{
+  color:var(--evsu-red);
+  cursor:pointer;
+}
+
+
+/* ROLE */
+
+.role-choice{
+  margin-top:10px;
+}
+
+.role-options{
+  display:flex;
+  gap:15px;
+}
+
+
+/* DASHBOARD */
+
+.dashboard{
+  max-width:1000px;
+  margin:40px auto;
+  background:white;
+  border-radius:10px;
+  padding:25px;
+  box-shadow:0 3px 10px rgba(0,0,0,0.15);
+}
+
+.dashboard-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:2px solid #eee;
+  padding-bottom:10px;
+  margin-bottom:20px;
+}
+
+.dashboard-header h2{
+  color:var(--evsu-red);
+}
+
+.logout-btn{
+  width:auto;
+  padding:6px 14px;
+}
