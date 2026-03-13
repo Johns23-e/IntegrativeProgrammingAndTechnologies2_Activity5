@@ -1,7 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterOutlet } from '@angular/router';
 
 import { Users } from './pages/admin/users/users';
 import { AddUsers } from './pages/admin/add-users/add-users';
@@ -9,13 +8,7 @@ import { AddUsers } from './pages/admin/add-users/add-users';
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [
-    CommonModule,
-    FormsModule,
-    RouterOutlet,
-    Users,
-    AddUsers
-  ],
+  imports: [CommonModule, FormsModule, Users, AddUsers],
   templateUrl: './app.html',
   styleUrls: ['./app.css']
 })
@@ -30,8 +23,6 @@ export class AppComponent {
   email: string = '';
   studentId: string = '';
   result: string = '';
-  currentUser: string = '';
-
   signUpType: 'user' | 'admin' = 'user';
 
   userList: { username: string; password: string; type: string; email?: string; studentId?: string }[] = [
@@ -48,7 +39,6 @@ export class AppComponent {
     if (userLoggedIn) {
       this.isLoginSuccessful = true;
       this.isAdmin = userLoggedIn.type === 'admin';
-      this.currentUser = userLoggedIn.username;
       this.result = '';
     } else {
       this.result = "Invalid Credentials";
@@ -56,43 +46,29 @@ export class AppComponent {
     }
   }
 
-  logout() {
-    this.isLoginSuccessful = false;
-    this.username = '';
-    this.password = '';
-  }
-
   signUp() {
-
     if (!this.username.trim() || !this.password.trim()) {
       this.result = "Please enter username and password";
       return;
     }
-
     if (!this.email.trim()) {
       this.result = "Please enter email";
       return;
     }
-
     if (!this.studentId.trim()) {
       this.result = "Please enter Student ID";
       return;
     }
-
     const exists = this.userList.find(u => u.username === this.username);
-
     if (exists) {
       this.result = "Username already exists";
       return;
     }
-
     const existsStudentId = this.userList.find(u => u.studentId === this.studentId);
-
     if (existsStudentId) {
       this.result = "Student ID already registered";
       return;
     }
-
     this.userList.push({
       username: this.username,
       password: this.password,
@@ -100,15 +76,18 @@ export class AppComponent {
       email: this.email.trim(),
       studentId: this.studentId.trim()
     });
-
-    this.result = "Sign up successful! Please login.";
-
+    // Stay on the login card with the new credentials pre-filled
+    this.result = "Sign up successful! You can now log in.";
     this.showSignUp = false;
-
-    this.username = '';
-    this.password = '';
+    // Keep username/password so the user can log in immediately
     this.email = '';
     this.studentId = '';
     this.signUpType = 'user';
+  }
+
+  logout() {
+    this.isLoginSuccessful = false;
+    this.isAdmin = false;
+    this.result = '';
   }
 }
